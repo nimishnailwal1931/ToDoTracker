@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Journey icon">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0F172A" />
+  <rect x="34" y="34" width="188" height="188" rx="42" fill="url(#g)" opacity="0.95" />
+  <path d="M80 92h24v48c0 17 10 25 24 25 15 0 24-8 24-25V92h24v52c0 32-20 50-48 50-28 0-48-18-48-50V92Z" fill="#fff" />
+</svg>

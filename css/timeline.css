@@ -1,0 +1,33 @@
+#page-timeline .timeline-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+#page-timeline .timeline-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(140deg, rgba(var(--accent-rgb), 0.09), transparent 45%), var(--bg-elevated);
+  display: grid;
+  gap: 10px;
+}
+
+#page-timeline .timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#page-timeline .timeline-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#page-timeline .stat-chip {
+  border-radius: 10px;
+  background: var(--bg-soft);
+  padding: 8px;
+  font-size: 0.84rem;
+}

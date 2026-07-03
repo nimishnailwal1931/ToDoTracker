@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4F46E5" />
+    <meta name="description" content="Journey - Track your tasks. Measure your growth." />
+    <title>Journey | Track your tasks. Measure your growth.</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/calendar.css" />
+    <link rel="stylesheet" href="css/timeline.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">J</div>
+          <div>
+            <h1>Journey</h1>
+            <p>Track your tasks. Measure your growth.</p>
+          </div>
+        </div>
+        <nav class="nav-links" id="nav-links">
+          <button class="nav-link active" data-page="dashboard">Dashboard</button>
+          <button class="nav-link" data-page="today">Today's Tasks</button>
+          <button class="nav-link" data-page="tomorrow">Tomorrow Planner</button>
+          <button class="nav-link" data-page="calendar">Calendar</button>
+          <button class="nav-link" data-page="timeline">Journey Timeline</button>
+          <button class="nav-link" data-page="analytics">Analytics</button>
+          <button class="nav-link" data-page="achievements">Achievements</button>
+          <button class="nav-link" data-page="settings">Settings</button>
+        </nav>
+        <div class="sidebar-footer glass-card">
+          <p id="streak-mini-label">Current streak</p>
+          <h3 id="streak-mini-value">0 days</h3>
+          <p id="quote-mini">Small steps done daily become life-changing momentum.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar glass-card">
+          <button id="menu-toggle" class="ghost-btn" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="today-date"></p>
+          </div>
+          <div class="topbar-actions">
+            <button id="quick-add-btn" class="primary-btn">Quick Add Task</button>
+            <button id="theme-toggle" class="ghost-btn" aria-label="Toggle theme">Theme</button>
+          </div>
+        </header>
+
+        <section class="page active" id="page-dashboard" aria-label="Dashboard"></section>
+
+        <section class="page" id="page-today" aria-label="Today's Tasks">
+          <div class="section-head">
+            <h3>Today's Tasks</h3>
+            <div class="inline-actions">
+              <input id="task-search" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+              <select id="task-filter-category" aria-label="Filter by category"></select>
+              <select id="task-filter-priority" aria-label="Filter by priority">
+                <option value="all">All priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <select id="task-filter-status" aria-label="Filter by status">
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+                <option value="all">All</option>
+              </select>
+              <select id="task-sort" aria-label="Sort tasks">
+                <option value="priority">Sort: Priority</option>
+                <option value="date">Sort: Date</option>
+                <option value="alphabetical">Sort: A-Z</option>
+                <option value="completion">Sort: Completion</option>
+              </select>
+              <button id="clear-completed-btn" class="ghost-btn" type="button">Delete Completed</button>
+            </div>
+          </div>
+          <div id="today-task-list" class="task-list" aria-live="polite"></div>
+          <div id="today-empty" class="empty-state hidden">
+            <div class="empty-illustration"></div>
+            <h4>No tasks planned for today</h4>
+            <p>Use Quick Add to schedule your most important next step.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-tomorrow" aria-label="Tomorrow Planner">
+          <div class="section-head">
+            <h3>Tomorrow Planner</h3>
+            <p>Plan tomorrow today. At midnight, your planned tasks become today's focus.</p>
+          </div>
+          <div id="tomorrow-task-list" class="task-list" aria-live="polite"></div>
+          <div id="tomorrow-empty" class="empty-state hidden">
+            <div class="empty-illustration"></div>
+            <h4>Tomorrow is still unwritten</h4>
+            <p>Design your best tomorrow by adding intentional tasks now.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-calendar" aria-label="Calendar"></section>
+        <section class="page" id="page-timeline" aria-label="Journey Timeline"></section>
+        <section class="page" id="page-analytics" aria-label="Analytics"></section>
+        <section class="page" id="page-achievements" aria-label="Achievements"></section>
+        <section class="page" id="page-settings" aria-label="Settings"></section>
+      </main>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog id="task-modal" class="modal">
+      <form id="task-form" method="dialog">
+        <h3 id="task-modal-title">Add Task</h3>
+        <input type="hidden" id="task-id" />
+        <label>
+          Title
+          <input id="task-title" required maxlength="120" />
+        </label>
+        <label>
+          Description
+          <textarea id="task-description" rows="3" maxlength="500"></textarea>
+        </label>
+        <div class="modal-grid">
+          <label>
+            Category
+            <select id="task-category"></select>
+          </label>
+          <label>
+            Priority
+            <select id="task-priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input id="task-due-date" type="date" />
+          </label>
+          <label>
+            Due time
+            <input id="task-due-time" type="time" />
+          </label>
+          <label>
+            Estimated duration (min)
+            <input id="task-estimated" type="number" min="0" step="5" />
+          </label>
+          <label>
+            Actual duration (min)
+            <input id="task-actual" type="number" min="0" step="5" />
+          </label>
+          <label>
+            Tags (comma separated)
+            <input id="task-tags" placeholder="deep work, project" />
+          </label>
+          <label>
+            Recurring
+            <select id="task-recurring">
+              <option value="none">None</option>
+              <option value="daily">Daily</option>
+              <option value="weekdays">Weekdays</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label class="field-span-2 hidden" id="task-custom-rule-wrap">
+            Custom recurrence rule
+            <input id="task-custom-rule" placeholder="every 2 weeks, days:3, weekdays:mon,wed,fri" />
+            <span class="helper-text">Examples: every 3 days, weeks:2, weekdays:mon,thu</span>
+          </label>
+          <label>
+            Plan for
+            <select id="task-planned-for">
+              <option value="today">Today</option>
+              <option value="tomorrow">Tomorrow</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Notes
+          <textarea id="task-notes" rows="3" maxlength="800"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="task-cancel">Cancel</button>
+          <button type="submit" class="primary-btn">Save Task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="daylog-modal" class="modal">
+      <form id="daylog-form" method="dialog">
+        <h3 id="daylog-title">Daily Reflection</h3>
+        <input type="hidden" id="daylog-date" />
+        <div class="modal-grid">
+          <label>
+            Mood
+            <select id="daylog-mood">
+              <option value="😀">😀 Great</option>
+              <option value="🙂">🙂 Good</option>
+              <option value="😐">😐 Okay</option>
+              <option value="😕">😕 Low</option>
+              <option value="😫">😫 Overwhelmed</option>
+            </select>
+          </label>
+          <label>
+            Hours worked
+            <input id="daylog-hours" type="number" min="0" max="24" step="0.5" />
+          </label>
+          <label>
+            Reading pages
+            <input id="daylog-reading" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Workout
+            <input id="daylog-workout" placeholder="Run 5 km" />
+          </label>
+        </div>
+        <label>
+          Journal
+          <textarea id="daylog-journal" rows="4" maxlength="1000"></textarea>
+        </label>
+        <label>
+          Highlights
+          <textarea id="daylog-highlights" rows="2" maxlength="500"></textarea>
+        </label>
+        <label>
+          Lessons learned
+          <textarea id="daylog-lessons" rows="2" maxlength="500"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="daylog-cancel">Cancel</button>
+          <button type="submit" class="primary-btn">Save Reflection</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

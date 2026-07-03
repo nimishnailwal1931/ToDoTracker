@@ -1,0 +1,17 @@
+{
+  "name": "Journey",
+  "short_name": "Journey",
+  "description": "Track your tasks. Measure your growth.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
